@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../../assets/amjad.jpg';
+import Base from '../../layouts/Base.astro';
+import { site, mailto } from '../../site';
+---
+
+<Base
+  lang="fr"
+  title="Contact"
+  description="Contactez Amjad Ben Essafi par e-mail, sur LinkedIn ou sur Upwork, pour un poste en évaluation IA ou un projet de site web."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Contact</h1>
+      <p class="lead">
+        On m'écrit pour deux raisons. Choisissez la vôtre. Je travaille en français, en arabe, en
+        anglais et en russe.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap ways">
+      <div class="way">
+        <h2 style="font-size:var(--step-2)">Pour un poste</h2>
+        <p>L'e-mail est le plus simple pour une offre d'emploi ou une mission en évaluation IA. Le CV est à un clic.</p>
+        <a class="button" href={mailto('Poste en évaluation IA')}>Écrivez-moi</a>
+        <p class="small"><a href={site.cv.ai}>CV, évaluation IA (PDF, en anglais)</a></p>
+        <p class="small"><a href={site.linkedin}>Profil LinkedIn</a></p>
+      </div>
+
+      <div class="way">
+        <h2 style="font-size:var(--step-2)">Pour un site web</h2>
+        <p>Quelques lignes sur votre activité et sur ce que le site doit faire suffisent. Un lien vers un site que vous aimez aide beaucoup.</p>
+        <a class="button" href={mailto('Projet de site web')}>Écrivez-moi au sujet de votre site</a>
+        <p class="small"><a href={site.upwork}>Ou confiez-moi le projet sur Upwork (Top Rated, 100 % de Job Success)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="who on-light">
+        <Image src={photo} alt={`Portrait de ${site.name}`} width={192} height={192} />
+        <p>
+          <strong>{site.name}</strong>
+          <span>Agadir, Maroc</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import { site, mailto } from '../../site';
+
+const repos = [
+  'pandas', 'MLflow', 'Prefect', 'PyTorch Lightning', 'TensorFlow', 'SymPy', 'Requests', 'Flask',
+  'Dagster', 'Airbyte', 'OpenBB', 'Zipline', 'Netmiko', 'pymodbus', 'python-can',
+];
+---
+
+<Base
+  lang="fr"
+  title="Évaluation de modèles d'IA"
+  description="Écriture de tâches de benchmark, revue de code produit par l'IA et arbitrage. Plus de 170 tâches pour agents de code, plus de 320 revues, et des tâches d'évaluation publiques sur GitHub."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>J'écris et je relis les tâches qui testent les agents de code</h1>
+      <p class="lead">
+        Une tâche ne vaut que si son verdict est fiable. L'essentiel de mon travail consiste à
+        m'assurer qu'une réussite veut dire que l'agent a fait le travail, et qu'un échec veut dire
+        qu'il ne l'a pas fait.
+      </p>
+      <div class="actions">
+        <a class="button" href={site.cv.ai}>Télécharger le CV (PDF, en anglais)</a>
+        <a class="button quiet" href={mailto('Poste en évaluation IA')}>Écrivez-moi</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Le travail en chiffres</h2>
+      <dl class="facts">
+        <div>
+          <dt>170+</dt>
+          <dd>tâches de benchmark écrites pour des agents d'IA, sur trois éditions, chacune dans Docker avec une solution de référence, des tests et une grille de notation</dd>
+        </div>
+        <div>
+          <dt>110+</dt>
+          <dd>tâches existantes corrigées : pourquoi la tâche échouait à ses contrôles, puis la réparation</dd>
+        </div>
+        <div>
+          <dt>320+</dt>
+          <dd>revues de modifications écrites par l'IA, comparées à de vraies pull requests et notées sur plusieurs axes avec justification écrite</dd>
+        </div>
+        <div>
+          <dt>110+</dt>
+          <dd>problèmes de mathématiques originaux de niveau universitaire, avec solutions complètes</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Expérience</h2>
+      <div class="roles">
+        <div>
+          <h3>AI Expert Contributor, HireArt</h3>
+          <p>Contrat à distance, d'août 2025 à aujourd'hui</p>
+          <ul>
+            <li>Tâches de benchmark pour agents : problèmes de terminal et de code, avec une suite de tests automatisée et une grille pour noter la démarche de l'agent.</li>
+            <li>Revue de code produit par l'IA sur des dépôts open source comme pandas, MLflow, Prefect, TensorFlow, Flask et Requests.</li>
+            <li>Promu relecteur puis arbitre : je vérifie le travail d'autres contributeurs avant livraison.</li>
+          </ul>
+          <p style="margin-top:0.75rem">Les noms des projets et des clients sont couverts par un accord de confidentialité.</p>
+        </div>
+        <div>
+          <h3>Software Engineer Expert, AI Training, Alignerr</h3>
+          <p>Contrat à distance via Upwork, de mai à novembre 2025</p>
+          <ul>
+            <li>Problèmes de programmation originaux pour l'entraînement de modèles, surtout en C++ et en C, avec solution de référence et tests unitaires.</li>
+            <li>Revue de code JavaScript et PHP généré par l'IA. Note du client : 5,0.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contributeur de données vocales (arabe marocain), RWS TrainAI</h3>
+          <p>Freelance à distance, depuis novembre 2026</p>
+          <ul>
+            <li>Enregistrement de textes en arabe marocain pour un jeu de données vocales, selon un cahier des charges strict.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Travail public</h2>
+      <div class="roles">
+        <div>
+          <h3><a href="https://github.com/amjad-R/agent-eval-tasks">agent-eval-tasks</a></h3>
+          <p style="margin-top:0.5rem;color:var(--ink);font-size:var(--step-0)">
+            Des tâches d'évaluation pour agents de code, écrites de zéro. Chaque tâche est livrée avec
+            une solution de référence et des solutions volontairement fausses, 52 au total. L'intégration
+            continue prouve que les tests acceptent la première et rejettent toutes les autres.
+            {' '}<a href="/work/agent-eval-tasks/" hreflang="en">Étude de cas (en anglais)</a>
+          </p>
+        </div>
+        <div>
+          <h3><a href="https://github.com/amjad-R/oss-pr-review-notes">oss-pr-review-notes</a></h3>
+          <p style="margin-top:0.5rem;color:var(--ink);font-size:var(--step-0)">
+            Notes de revue sur des pull requests fusionnées dans Flask, Requests et MLflow. Chaque note
+            indique ce que j'ai exécuté des deux côtés de la modification et ce que j'ai trouvé.
+            {' '}<a href="/work/flask-teardown-review/" hreflang="en">La revue Flask (en anglais)</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Dépôts dans lesquels j'ai relu du code</h2>
+      <div class="stack">
+        <ul class="tags">
+          {repos.map((name) => <li>{name}</li>)}
+        </ul>
+        <p class="muted">
+          Outils : Python, Bash, Docker, pytest, Git, GitHub Actions, Linux. Notions de Go et de Rust,
+          et une expérience web en PHP, JavaScript et TypeScript.
+        </p>
+        <p class="muted">Langues : arabe (langue maternelle), anglais et russe (courant), français (intermédiaire).</p>
+      </div>
+    </div>
+  </section>
+
+  <Closing audience="hiring-fr" />
+</Base>

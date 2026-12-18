@@ -4,10 +4,11 @@ import photo from '../assets/amjad.jpg';
 import { site, mailto } from '../site';
 
 interface Props {
-  audience: 'hiring' | 'client' | 'both';
+  audience: 'hiring' | 'client' | 'both' | 'client-fr' | 'hiring-fr' | 'both-fr';
 }
 
 const { audience } = Astro.props;
+const fr = audience.endsWith('-fr');
 ---
 
 <section class="closing">
@@ -38,6 +39,41 @@ const { audience } = Astro.props;
       )
     }
     {
+      audience === 'client-fr' && (
+        <>
+          <h2>Un site en tête ?</h2>
+          <p>Décrivez-moi ce que le site doit faire. Je reviens vers vous avec des questions, un périmètre et un prix.</p>
+          <div class="actions">
+            <a class="button on-dark" href={mailto('Projet de site web')}>Écrivez-moi</a>
+            <a class="button on-dark quiet" href={site.upwork}>Me confier le projet sur Upwork</a>
+          </div>
+        </>
+      )
+    }
+    {
+      audience === 'hiring-fr' && (
+        <>
+          <h2>Vous recrutez en évaluation IA ?</h2>
+          <p>Le CV donne les dates et les détails. L'e-mail m'arrive directement.</p>
+          <div class="actions">
+            <a class="button on-dark" href={mailto('Poste en évaluation IA')}>Écrivez-moi</a>
+            <a class="button on-dark quiet" href={site.cv.ai}>Télécharger le CV (PDF, en anglais)</a>
+          </div>
+        </>
+      )
+    }
+    {
+      audience === 'both-fr' && (
+        <>
+          <h2>Un poste à pourvoir ou un site à construire ?</h2>
+          <p>Dans les deux cas, un message suffit pour commencer.</p>
+          <div class="actions">
+            <a class="button on-dark" href="/fr/contact/">Me contacter</a>
+          </div>
+        </>
+      )
+    }
+    {
       audience === 'both' && (
         <>
           <h2>A role to fill or a site to build?</h2>
@@ -53,8 +89,8 @@ const { audience } = Astro.props;
       <Image src={photo} alt={`Portrait of ${site.name}`} width={192} height={192} />
       <p>
         <strong>{site.name}</strong>
-        <span>{site.city}</span>
-        <span>English, French, Arabic, Russian</span>
+        <span>{fr ? 'Agadir, Maroc' : site.city}</span>
+        <span>{fr ? 'Français, arabe, anglais, russe' : 'English, French, Arabic, Russian'}</span>
       </p>
     </div>
   </div>

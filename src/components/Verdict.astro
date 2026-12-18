@@ -1,13 +1,28 @@
 ---
 // The five steps check_task.py runs on a task, with the real numbers
 // for relay-key-purge, and what happened when a model then tried it.
-const steps = [
-  { name: 'rules', detail: '29 static rules', result: 'pass', ok: true },
-  { name: 'lint', detail: 'harbor lint', result: 'pass', ok: true },
-  { name: 'oracle', detail: 'reference solution, 3 runs', result: '3 passed', ok: true },
-  { name: 'nop', detail: 'agent that does nothing', result: 'rejected', ok: true },
-  { name: 'controls', detail: '12 wrong solutions', result: '12 rejected', ok: true },
-];
+interface Props {
+  lang?: 'en' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+const fr = lang === 'fr';
+
+const steps = fr
+  ? [
+      { name: 'rules', detail: '29 règles statiques', result: 'réussi' },
+      { name: 'lint', detail: 'harbor lint', result: 'réussi' },
+      { name: 'oracle', detail: 'solution de référence, 3 fois', result: '3 réussies' },
+      { name: 'nop', detail: 'agent qui ne fait rien', result: 'rejeté' },
+      { name: 'controls', detail: '12 solutions fausses', result: '12 rejetées' },
+    ]
+  : [
+      { name: 'rules', detail: '29 static rules', result: 'pass' },
+      { name: 'lint', detail: 'harbor lint', result: 'pass' },
+      { name: 'oracle', detail: 'reference solution, 3 runs', result: '3 passed' },
+      { name: 'nop', detail: 'agent that does nothing', result: 'rejected' },
+      { name: 'controls', detail: '12 wrong solutions', result: '12 rejected' },
+    ];
 ---
 
 <div class="verdict">
@@ -24,11 +39,23 @@ const steps = [
     }
   </ol>
   <div class="verdict-model">
-    <p>
-      Only then did a model get the task. <strong>gpt-6-luna passed 1 of 5 attempts.</strong>{' '}
-      The four failures were one test, <code>test_notes</code>, the same test that rejects
-      the wrong solution written for that case.{' '}
-      <a href="/work/agent-eval-tasks/">Read how the task was built</a>
-    </p>
+    {
+      fr ? (
+        <p>
+          C'est seulement après cela qu'un modèle a reçu la tâche.{' '}
+          <strong>gpt-6-luna a réussi 1 tentative sur 5.</strong>{' '}
+          Les quatre échecs viennent d'un seul test, <code>test_notes</code>, le même qui rejette
+          la solution fausse écrite pour ce cas.{' '}
+          <a href="/work/agent-eval-tasks/" hreflang="en">Comment la tâche a été construite (en anglais)</a>
+        </p>
+      ) : (
+        <p>
+          Only then did a model get the task. <strong>gpt-6-luna passed 1 of 5 attempts.</strong>{' '}
+          The four failures were one test, <code>test_notes</code>, the same test that rejects
+          the wrong solution written for that case.{' '}
+          <a href="/work/agent-eval-tasks/">Read how the task was built</a>
+        </p>
+      )
+    }
   </div>
 </div>

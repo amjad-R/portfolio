@@ -180,6 +180,10 @@ code {
   border-bottom: 2px solid transparent;
 }
 
+.site-nav a.lang {
+  color: var(--muted);
+}
+
 .site-nav a:not(.button):hover,
 .site-nav a[aria-current='page']:not(.button) {
   border-bottom-color: var(--accent);
@@ -710,6 +714,18 @@ th.num {
   margin-top: 0.5rem;
 }
 
+.services.detailed {
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+}
+
+.services.detailed ul {
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.35rem;
+  font-size: var(--step--1);
+}
+
 /* Sites gallery */
 
 .sites {
@@ -955,4 +971,35 @@ th.num {
 
 .site-footer a {
   color: var(--ink);
+}
+
+/* Narrow phones: keep the five header links on one line */
+
+@media (max-width: 24rem) {
+  .site-nav {
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .site-nav a:not(.button) {
+    font-size: 0.75rem;
+  }
+  .site-nav .button {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* The French menu labels are longer */
+
+@media (max-width: 27rem) {
+  html[lang='fr'] .site-nav {
+    gap: 0.4rem;
+  }
+  html[lang='fr'] .site-nav a:not(.button) {
+    font-size: 0.75rem;
+  }
+  html[lang='fr'] .site-nav .button {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.75rem;
+  }
 }

@@ -1,0 +1,88 @@
+---
+import Base from '../../layouts/Base.astro';
+import Verdict from '../../components/Verdict.astro';
+import Closing from '../../components/Closing.astro';
+import { site, caseStudiesFr, mailto } from '../../site';
+---
+
+<Base
+  lang="fr"
+  title="Amjad Ben Essafi | Évaluation IA et développement web à Agadir"
+  description="J'écris et je relis les tâches qui testent les agents de code, et je crée des sites WordPress, Laravel et Next.js. Basé à Agadir, au Maroc."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>
+          <span>Des tests qui obligent les agents de code à faire le travail.</span>
+          <span>Des sites web qui prennent la réservation.</span>
+        </h1>
+        <p class="lead">
+          Je suis {site.name}, ingénieur en évaluation IA et développeur full-stack à Agadir, au
+          Maroc. Cinq ans de programmation, des deux côtés du test.
+        </p>
+        <div class="actions">
+          <a class="button" href="/fr/evaluation-ia/">Voir le travail d'évaluation</a>
+          <a class="button quiet" href="/fr/developpement-web/">Voir les sites clients</a>
+        </div>
+      </div>
+      <Verdict lang="fr" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap paths">
+      <article class="path dark">
+        <h2>Si vous recrutez en évaluation IA</h2>
+        <ul>
+          <li>Plus de 170 tâches de benchmark écrites pour des agents d'IA, plus de 110 corrigées</li>
+          <li>Plus de 320 revues de code écrit par l'IA, sur de vrais dépôts open source</li>
+          <li>Promu de contributeur à relecteur, puis à arbitre</li>
+          <li>Des tâches publiques sur GitHub, avec une intégration continue qui prouve que les tests rejettent les solutions fausses</li>
+        </ul>
+        <div class="actions">
+          <a class="button on-dark" href="/fr/evaluation-ia/">Expérience en évaluation</a>
+          <a class="button on-dark quiet" href={site.cv.ai}>Télécharger le CV (PDF, en anglais)</a>
+        </div>
+      </article>
+
+      <article class="path">
+        <h2>Si vous avez besoin d'un site web</h2>
+        <ul>
+          <li>Sites WordPress et WooCommerce pour riads, agences de voyage et boutiques</li>
+          <li>Réservation en ligne, plugins sur mesure, performance et SEO</li>
+          <li>Applications web en Laravel et Next.js</li>
+          <li><strong>Top Rated sur Upwork, avec 100 % de Job Success</strong></li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="/fr/developpement-web/">Services et sites</a>
+          <a class="button quiet" href={mailto('Projet de site web')}>Écrivez-moi au sujet de votre site</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Projets choisis</h2>
+      <ul class="work-list">
+        {
+          caseStudiesFr.slice(0, 3).map((item) => (
+            <li>
+              <a href={item.href} hreflang="en">
+                <span class="kind">{item.kind}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary} Étude de cas en anglais.</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p style="margin-top:1.5rem"><a href="/fr/projets/">Tous les projets</a></p>
+    </div>
+  </section>
+
+  <Closing audience="both-fr" />
+</Base>

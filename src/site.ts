@@ -24,6 +24,21 @@ export const nav = [
   { href: '/work/', label: 'Projects' },
 ];
 
+export const navFr = [
+  { href: '/fr/evaluation-ia/', label: 'Évaluation IA' },
+  { href: '/fr/developpement-web/', label: 'Développement web' },
+  { href: '/fr/projets/', label: 'Projets' },
+];
+
+// Pages that exist in both languages. Used for the language link and hreflang.
+export const pairs: [string, string][] = [
+  ['/', '/fr/'],
+  ['/ai-evaluation/', '/fr/evaluation-ia/'],
+  ['/web-development/', '/fr/developpement-web/'],
+  ['/work/', '/fr/projets/'],
+  ['/contact/', '/fr/contact/'],
+];
+
 export const caseStudies = [
   {
     href: '/work/agent-eval-tasks/',
@@ -81,5 +96,51 @@ export const notes = [
     title: 'What a git history rewrite leaves behind',
     summary:
       'Rewriting branches is the easy part of removing a secret from a repository. Notes, tags, the stash and the reflogs are where it survives.',
+  },
+];
+
+// The case studies themselves are in English. These are their French titles for the French pages.
+export const caseStudiesFr = [
+  {
+    href: '/work/agent-eval-tasks/',
+    title: "Des tâches d'évaluation dont les tests sont prouvés avant qu'un modèle ne s'y essaie",
+    kind: 'Évaluation IA',
+    summary:
+      "Des tâches pour agents de code. Chacune est livrée avec 6 à 13 solutions volontairement fausses, et l'intégration continue montre que les tests les rejettent toutes.",
+  },
+  {
+    href: '/work/flask-teardown-review/',
+    title: "Un changement dans Flask qui modifie l'exception reçue par l'appelant",
+    kind: 'Revue de code',
+    summary:
+      "En exécutant l'ancien et le nouveau code côte à côte, on voit qu'une erreur de teardown arrive maintenant sous forme d'ExceptionGroup. Le changelog ne le disait pas.",
+  },
+  {
+    href: '/work/riad-kakao-booking/',
+    title: 'Un site de réservation pour un riad, et le plugin qui manquait à son système de réservation',
+    kind: 'Développement web',
+    summary:
+      "Réservation des chambres avec calendrier, options et acompte de 30 %, et un plugin sur mesure pour un tarif par nuit qui dépend du nombre d'adultes.",
+  },
+  {
+    href: '/work/rankup-site-performance/',
+    title: "Un site d'agence noté 97 sur ordinateur et 100 en SEO",
+    kind: 'Développement web',
+    summary:
+      "Un site WordPress avec une page par service, un blog et un portfolio, optimisé jusqu'à obtenir 97 sur ordinateur et 83 sur mobile sur PageSpeed Insights.",
+  },
+  {
+    href: '/work/product-image-pipeline/',
+    title: 'Un workflow qui remplit un catalogue de produits avec des images propres',
+    kind: 'Automatisation',
+    summary:
+      "Un workflow n8n qui trouve une image pour chaque produit, retire le fond, la met en ligne et marque la ligne. 50 produits par exécution.",
+  },
+  {
+    href: '/work/dirlbuzz/',
+    title: 'Dirlbuzz, une place de marché pour de courtes vidéos promotionnelles',
+    kind: 'Application web',
+    summary:
+      "Les créateurs vendent des services vidéo avec un prix par plateforme, les entreprises commandent et leur écrivent, et une équipe valide chaque service. Laravel et MySQL.",
   },
 ];
