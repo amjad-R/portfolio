@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import { notes } from '../../site';
+---
+
+<Base
+  title="Blog"
+  description="Short notes on testing AI coding agents, code review and git, written from work I have done."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Blog</h1>
+      <p class="lead">Short pieces on things I ran into while writing tasks and reviewing code.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ul class="work-list">
+        {notes.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="kind">Article</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Closing audience="both" />
+</Base>

@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+---
+
+<Base
+  title="A test proves nothing until a wrong solution fails it"
+  description="A green test run shows the reference solution passes. It does not show the tests can tell right from wrong. How I check that with deliberately wrong solutions."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/blog/">Blog</a></p>
+      <h1>A test proves nothing until a wrong solution fails it</h1>
+      <p class="lead">
+        A green run tells you the reference solution passes. It does not tell you the tests can
+        tell right from wrong.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose">
+      <p>
+        When I write an evaluation task for a coding agent, the result is a single bit: the agent
+        passed or it did not. That bit is only worth something if a correct solution always passes
+        and an incorrect one never does.
+      </p>
+      <p>
+        The first half is easy to check. Run the reference solution a few times and watch it pass.
+        The second half is the one that gets skipped, because nothing forces you to do it.
+      </p>
+
+      <h2>Three kinds of wrong solution</h2>
+      <p>For every task I write a folder of solutions that are wrong on purpose.</p>
+      <ul>
+        <li><strong>A partial one.</strong> It does the obvious half of the work and stops. If it passes, half the work was enough.</li>
+        <li><strong>A shortcut.</strong> It writes the expected output without doing the work. If it passes, the tests check the answer and not how it was reached.</li>
+        <li><strong>Copies of the reference with one realistic defect each.</strong> These are the mistakes a capable engineer could make. Each one has to be caught by at least one test.</li>
+      </ul>
+      <p>CI runs each of them in place of the reference. All of them have to fail.</p>
+
+      <h2>A failure only counts if it is the right failure</h2>
+      <p>
+        A wrong solution that crashes halfway also ends with a failing result, and proves nothing.
+        So a wrong solution counts as rejected only when three things hold: its script ran to the
+        end, the reward is 0, and the tests named for it are among the failures.
+      </p>
+      <p>
+        That last condition matters most. Each wrong solution is written down next to the test that
+        should catch it. If a different test catches it, I have learned that I do not understand my
+        own tests yet.
+      </p>
+
+      <h2>Reading the runs the other way round</h2>
+      <p>
+        After all the wrong solutions have run, I list every test that failed under none of them.
+        Such a test has never been seen rejecting anything. Maybe it checks something real, and
+        maybe it would pass whatever the agent did.
+      </p>
+      <p>
+        The fix is not to delete the test. It is to write the wrong solution that should make it
+        fail, and see whether it does.
+      </p>
+
+      <h2>What this caught later</h2>
+      <p>
+        One of my tasks asks an agent to remove leaked keys from a git repository, history
+        included. One of its wrong solutions rewrites the notes ref like a branch, so the notes
+        still point at the old commits. One test rejects it.
+      </p>
+      <p>
+        When a model later ran the task five times, it failed four of them, on that same test and
+        nothing else. Because the wrong solution already existed, I knew what the failure meant
+        before reading a single line of the model's work.
+      </p>
+      <p>
+        The tasks, the wrong solutions and the script that runs them are in
+        {' '}<a href="https://github.com/amjad-R/agent-eval-tasks">agent-eval-tasks</a>.
+        The <a href="/work/agent-eval-tasks/">case study</a> has the numbers.
+      </p>
+    </div>
+  </section>
+
+  <Closing audience="hiring" />
+</Base>

@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+import { caseStudies, notes } from '../../site';
+
+const more = [
+  ['oss-pr-review-notes', 'https://github.com/amjad-R/oss-pr-review-notes', 'Review notes on merged pull requests in Flask, Requests and MLflow.'],
+  ['web-portfolio', 'https://github.com/amjad-R/web-portfolio', 'Screenshots of the WordPress client sites, desktop and mobile.'],
+  ['woo-rental-adult-pricing', 'https://github.com/amjad-R/woo-rental-adult-pricing', 'The WooCommerce plugin from the Riad Kakao case study.'],
+  ['dirlbuzz', 'https://github.com/amjad-R/dirlbuzz', 'Marketplace for short promotional videos, in Laravel.'],
+  ['ntlaqaw', 'https://github.com/amjad-R/ntlaqaw', 'Marketplace for event services, in Next.js and Laravel.'],
+  ['wareli', 'https://github.com/amjad-R/wareli', 'Stock management app for a small warehouse, in Laravel.'],
+  ['n8n-product-image-pipeline', 'https://github.com/amjad-R/n8n-product-image-pipeline', 'Workflow that finds, cleans and uploads product images in batches.'],
+];
+---
+
+<Base
+  title="Projects"
+  description="Projects written up in full: evaluation tasks for AI coding agents, a code review of a Flask change, client websites, an automation workflow and a web application."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Projects, with the evidence</h1>
+      <p class="lead">Six projects written up in full: the problem, what I did, and how to check it.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <ul class="work-list">
+        {caseStudies.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="kind">{item.kind}</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>From the blog</h2>
+      <ul class="work-list">
+        {notes.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="kind">Article</span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>More on GitHub</h2>
+      <div class="table-scroll">
+        <table>
+          <tbody>
+            {more.map(([name, url, text]) => (
+              <tr>
+                <td class="num"><a href={url}>{name}</a></td>
+                <td>{text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <Closing audience="both" />
+</Base>

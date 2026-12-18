@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+---
+
+<Base
+  title="A Flask change that altered the exception callers receive"
+  description="Case study: reviewing Flask pull request 5928 by running the old and new code side by side, and finding an undocumented change in the exception type."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/work/">Projects</a></p>
+      <h1>A Flask change that altered the exception callers receive</h1>
+      <p class="lead">
+        A review of a merged pull request, done by running the code on both sides of the change
+        instead of only reading the diff.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://github.com/amjad-R/oss-pr-review-notes/blob/main/reviews/2026-02-flask-5928.md">Read the full note</a>
+        <a class="button quiet" href="https://github.com/pallets/flask/pull/5928">The pull request</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose">
+      <h2>The change</h2>
+      <p>
+        Flask pull request 5928 makes every teardown callback run even when one of them raises.
+        Before it, the first failing callback stopped the ones after it. Now the errors are collected
+        and raised together at the end.
+      </p>
+
+      <h2>What I ran</h2>
+      <p>
+        I ran the parent commit and the merge commit against a few small probe apps, each using a
+        plain test request context.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Probe</th><th>Before</th><th>After</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Two request teardowns, the first one raises</td>
+              <td>Only the first ran, and the request was never closed</td>
+              <td>Both run, and the request is closed</td>
+            </tr>
+            <tr>
+              <td>An app context teardown raises</td>
+              <td>The app context stayed active after the pop</td>
+              <td>The context is reset in every case</td>
+            </tr>
+            <tr>
+              <td>A single failing callback</td>
+              <td>Raises the original <code>ValueError</code></td>
+              <td>Raises an <code>ExceptionGroup</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What I found</h2>
+      <p>
+        The fix does what its title says. It also changes the type of exception that reaches the
+        caller, and nothing says so.
+      </p>
+      <p>
+        On Python 3.11 and later even one failure arrives wrapped, so code that wrapped a context
+        exit or a test client call in <code>except ValueError</code> stops catching it. Because the
+        groups nest, a handler has to look two levels down or use <code>except*</code>.
+      </p>
+      <p>
+        The changelog line only says that all teardown callbacks are called, and the documentation
+        edit says the same. A search of both for the name <code>ExceptionGroup</code> finds nothing.
+      </p>
+      <p class="note">
+        The probes also showed something the title does not advertise: the old code left the app
+        context active when a teardown raised. The new code fixes that along the way.
+      </p>
+
+      <h2>Verdict</h2>
+      <p>
+        The fix is right. My one request would have been a changelog line saying that a teardown error
+        now surfaces as an <code>ExceptionGroup</code>, because that is what will surprise someone on
+        upgrade.
+      </p>
+
+      <h2>How I review</h2>
+      <ul>
+        <li>Every note names the commit it was reviewed at, because code keeps moving after a merge.</li>
+        <li>Where a pull request adds a test, I run that test on the parent commit as well, to see it fail without the fix.</li>
+        <li>When the claim is about behavior, I write a small probe and run it on both sides of the change.</li>
+        <li>A note that ends with "no gap" lists what was checked to get there.</li>
+      </ul>
+      <p>
+        The same repository has notes on changes in{' '}
+        <a href="https://github.com/amjad-R/oss-pr-review-notes/blob/main/reviews/2026-04-requests-7328.md">Requests</a>
+        and{' '}
+        <a href="https://github.com/amjad-R/oss-pr-review-notes/blob/main/reviews/2026-11-mlflow-28289.md">MLflow</a>.
+      </p>
+    </div>
+  </section>
+
+  <Closing audience="hiring" />
+</Base>

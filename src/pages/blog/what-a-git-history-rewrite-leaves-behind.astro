@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+---
+
+<Base
+  title="What a git history rewrite leaves behind"
+  description="Rewriting branches is the easy part of removing a secret from a git repository. Notes, tag messages, the stash, reflogs and unpruned objects are where it survives."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/blog/">Blog</a></p>
+      <h1>What a git history rewrite leaves behind</h1>
+      <p class="lead">
+        Rewriting the branches is the easy part of removing a secret from a repository. The secret
+        survives in the places a branch rewrite does not visit.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose">
+      <p>
+        I wrote an evaluation task where an agent has to remove leaked API keys from a git
+        repository before it is handed to an outside contractor. To write its tests I had to list
+        every place a string can live in a repository. The list was longer than I expected.
+      </p>
+
+      <h2>Where a secret survives</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Place</th><th>Why a branch rewrite misses it</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">Git notes</td>
+              <td>A note is attached to a commit by its id. Rewritten commits get new ids, so the notes stay on the old ones, text and all.</td>
+            </tr>
+            <tr>
+              <td class="num">Tag messages</td>
+              <td>An annotated tag is its own object with its own message. Scrubbing files and commit messages does not touch it.</td>
+            </tr>
+            <tr>
+              <td class="num">The stash</td>
+              <td>A stash entry is a commit that no branch points to. It is easy to drop it by accident, and easy to leave it unscrubbed.</td>
+            </tr>
+            <tr>
+              <td class="num">Reflogs</td>
+              <td>They remember where every ref used to point. As long as they name the old commits, garbage collection keeps those commits.</td>
+            </tr>
+            <tr>
+              <td class="num">Unpruned objects</td>
+              <td>After a rewrite the old objects are still in <code>.git</code> until they are pruned. Anyone with the folder can read them.</td>
+            </tr>
+            <tr>
+              <td class="num">COMMIT_EDITMSG</td>
+              <td>A plain file in <code>.git</code> that holds the last commit message as it was typed.</td>
+            </tr>
+            <tr>
+              <td class="num">Encoded content</td>
+              <td>A key stored base64 encoded or inside a gzip file does not match a search for the plain string.</td>
+            </tr>
+            <tr>
+              <td class="num">The working tree</td>
+              <td>If the rewritten branch is never checked out, the files on disk are still the old ones.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>The opposite mistake</h2>
+      <p>
+        A repository also holds strings that look like keys and are not: test fixtures, examples in
+        documentation, revoked placeholders. Replacing everything that matches a pattern damages
+        files that had nothing wrong with them.
+      </p>
+      <p>
+        In my task a string counts as a live key only when a checker says so. A solution that
+        scrubs every key-shaped string fails, the same as one that leaves a live key behind.
+      </p>
+
+      <h2>Checking the result</h2>
+      <p>
+        Searching the checked-out files is not enough. A check that means something reads
+        everything under the repository folder, <code>.git</code> included, three ways: as is,
+        base64 decoded, and decompressed.
+      </p>
+      <p>
+        It also has to confirm that nothing else changed. Every commit keeps its place in the
+        history, its parents, authors, dates and message. Branches, tags and notes are all still
+        there, and annotated tags are still annotated.
+      </p>
+
+      <h2>What happened when a model tried it</h2>
+      <p>
+        One model passed the task once in five attempts. In the four failures it had handled the
+        files, the commit messages, the tags, the stash and the reflogs. The notes were still
+        attached to the old commits.
+      </p>
+      <p>
+        The task is <code>relay-key-purge</code> in
+        {' '}<a href="https://github.com/amjad-R/agent-eval-tasks">agent-eval-tasks</a>.
+        Each row of the table above has a deliberately wrong solution there, and a test that
+        rejects it.
+      </p>
+    </div>
+  </section>
+
+  <Closing audience="hiring" />
+</Base>

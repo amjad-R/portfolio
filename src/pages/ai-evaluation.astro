@@ -1,0 +1,163 @@
+---
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { site, mailto } from '../site';
+
+const tasks = [
+  ['clinic-migration-chain', 'Databases, debugging', 'Repair a chain of SQLite migrations so a new install and an upgrade end with the same schema and no lost rows'],
+  ['relay-key-purge', 'Security, git', 'Remove leaked API keys from every corner of a git repository, history included, and leave look-alike strings untouched'],
+  ['boxoffice-booking-race', 'Concurrency, Go', 'Make a seat booking package keep its pricing, capacity and idempotency rules under many goroutines'],
+  ['payout-statement-import', 'Data processing, JavaScript', 'Fix an importer that silently corrupts amounts, dates and names from three providers'],
+  ['fieldlog-clean-build', 'Build tooling, Rust', 'Get a vendored workspace building offline from a read-only checkout, with unchanged output'],
+];
+
+const repos = [
+  'pandas', 'MLflow', 'Prefect', 'PyTorch Lightning', 'TensorFlow', 'SymPy', 'Requests', 'Flask',
+  'Dagster', 'Airbyte', 'OpenBB', 'Zipline', 'Netmiko', 'pymodbus', 'python-can',
+];
+---
+
+<Base
+  title="AI evaluation engineer"
+  description="Benchmark task authoring, code review of AI output and adjudication. 170+ agent tasks authored, 320+ code reviews, and public evaluation tasks on GitHub."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>I build and review the tasks that test AI coding agents</h1>
+      <p class="lead">
+        A task is only useful if its verdict can be trusted. Most of my work is making sure a pass
+        means the agent did the job and a fail means it did not.
+      </p>
+      <div class="actions">
+        <a class="button" href={site.cv.ai}>Download CV (PDF)</a>
+        <a class="button quiet" href={mailto('AI evaluation role')}>Email me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>The work in numbers</h2>
+      <dl class="facts">
+        <div>
+          <dt>170+</dt>
+          <dd>benchmark tasks authored for AI agents across three editions, each in Docker with a reference solution, tests and a grading rubric</dd>
+        </div>
+        <div>
+          <dt>110+</dt>
+          <dd>existing tasks corrected in a fix pipeline: why the task failed its checks, then the repair</dd>
+        </div>
+        <div>
+          <dt>320+</dt>
+          <dd>code reviews of AI-written changes against real pull requests, each rated on several quality axes with written justification</dd>
+        </div>
+        <div>
+          <dt>110+</dt>
+          <dd>original university-level math problems with complete worked solutions</dd>
+        </div>
+      </dl>
+      <p class="muted small" style="margin-top:1.5rem">
+        Counts cover what I authored. Reviewing and adjudicating other contributors' work came on top.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Experience</h2>
+      <div class="roles">
+        <div>
+          <h3>AI Expert Contributor, HireArt</h3>
+          <p>Remote contract, August 2025 to present</p>
+          <ul>
+            <li>Agent benchmark tasks: terminal and coding problems with an automated test suite and a rubric for grading the agent's trajectory.</li>
+            <li>Code review of AI output on open-source repositories, and multi-turn sessions with coding agents evaluated turn by turn.</li>
+            <li>Tasks that ask a model to reproduce results from ML papers, and tasks modelled on real professional work.</li>
+            <li>Promoted to reviewer and adjudicator, checking submissions before delivery. Selected as a top performer on the code review project.</li>
+          </ul>
+          <p style="margin-top:0.75rem">Project and client names are under NDA, so the work is described by what it was.</p>
+        </div>
+        <div>
+          <h3>Software Engineer Expert, AI Training, Alignerr</h3>
+          <p>Remote contract via Upwork, May 2025 to November 2025</p>
+          <ul>
+            <li>Wrote original coding problems for model training, mainly in C++ and C, each with a reference solution and unit tests, submitted as pull requests through an automated validation pipeline.</li>
+            <li>Reviewed AI-generated JavaScript and PHP and explained what was right and wrong in it. Client rating 5.0.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Speech Data Contributor (Moroccan Arabic), RWS TrainAI</h3>
+          <p>Remote freelance, November 2026 to present</p>
+          <ul>
+            <li>Recorded scripted prompts in Moroccan Arabic for a speech dataset, to a strict recording specification.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="stack">
+        <h2>Public work you can read today</h2>
+        <p>
+          The contract work cannot be shown, so I built the same kind of thing in the open, from scratch.
+        </p>
+      </div>
+
+      <div class="stack">
+        <h3><a href="https://github.com/amjad-R/agent-eval-tasks">agent-eval-tasks</a></h3>
+        <p>
+          Evaluation tasks in the open Harbor format. Every task ships with a reference solution
+          and a set of deliberately wrong solutions, 52 in total. CI runs each one in Docker and proves
+          the tests accept the reference and reject every wrong solution on the test named for it.
+          A validator with 29 rules checks a task before any container starts.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Task</th><th>Area</th><th>What the agent has to do</th></tr>
+            </thead>
+            <tbody>
+              {tasks.map(([name, area, job]) => (
+                <tr>
+                  <td class="num"><code>{name}</code></td>
+                  <td>{area}</td>
+                  <td>{job}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p><a href="/work/agent-eval-tasks/">Read the case study</a></p>
+      </div>
+
+      <div class="stack">
+        <h3><a href="https://github.com/amjad-R/oss-pr-review-notes">oss-pr-review-notes</a></h3>
+        <p>
+          Review notes on merged pull requests in Flask, Requests and MLflow. Each note names the commit
+          it was reviewed at, what I ran on both sides of the change, and what I found.
+        </p>
+        <p><a href="/work/flask-teardown-review/">Read the Flask review</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Repositories I have reviewed code in</h2>
+      <div class="stack">
+        <ul class="tags">
+          {repos.map((name) => <li>{name}</li>)}
+        </ul>
+        <p class="muted">
+          Tools: Python, Bash, Docker, pytest, Git, GitHub Actions, Linux. Working knowledge of Go and
+          Rust, and a web background in PHP, JavaScript and TypeScript.
+        </p>
+        <p class="muted">Languages: Arabic (native), English and Russian (fluent), French (intermediate).</p>
+      </div>
+    </div>
+  </section>
+
+  <Closing audience="hiring" />
+</Base>

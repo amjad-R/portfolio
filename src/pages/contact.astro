@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
+import photo from '../assets/amjad.jpg';
+import { site, mailto } from '../site';
+---
+
+<Base
+  title="Contact"
+  description="Contact Amjad Ben Essafi by email, LinkedIn or Upwork, for AI evaluation roles or website projects."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Contact</h1>
+      <p class="lead">
+        Two reasons people write to me. Pick yours. I work in English, French, Arabic and Russian.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap ways">
+      <div class="way">
+        <h2 style="font-size:var(--step-2)">For a role</h2>
+        <p>Email is best for job offers and contract work in AI evaluation. The CV is one click away.</p>
+        <a class="button" href={mailto('AI evaluation role')}>Email me</a>
+        <p class="small"><a href={site.cv.ai}>CV, AI evaluation (PDF)</a></p>
+        <p class="small"><a href={site.linkedin}>LinkedIn profile</a></p>
+      </div>
+
+      <div class="way">
+        <h2 style="font-size:var(--step-2)">For a website</h2>
+        <p>Send a few lines about the business and what the site has to do. A link to a site you like helps.</p>
+        <a class="button" href={mailto('Website project')}>Email me about your site</a>
+        <p class="small"><a href={site.upwork}>Or hire me on Upwork (Top Rated, 100% Job Success)</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="who on-light">
+        <Image src={photo} alt={`Portrait of ${site.name}`} width={192} height={192} />
+        <p>
+          <strong>{site.name}</strong>
+          <span>{site.city}</span>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

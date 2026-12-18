@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+
+const counts = [
+  ['boxoffice-booking-race', 'Go', 13],
+  ['relay-key-purge', 'git, security', 12],
+  ['clinic-migration-chain', 'SQLite', 11],
+  ['payout-statement-import', 'JavaScript', 10],
+  ['fieldlog-clean-build', 'Rust', 6],
+];
+---
+
+<Base
+  title="Evaluation tasks whose tests are proven before a model runs"
+  description="Case study: evaluation tasks for AI coding agents, 52 deliberately wrong solutions, and CI that proves the tests reject every one of them."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/work/">Projects</a></p>
+      <h1>Evaluation tasks whose tests are proven before a model runs</h1>
+      <p class="lead">
+        Tasks for AI coding agents, written from scratch, with the checks that show each one
+        measures what it claims.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://github.com/amjad-R/agent-eval-tasks">Open the repository</a>
+        <a class="button quiet" href="https://github.com/amjad-R/agent-eval-tasks/actions/workflows/ci.yml">See the CI runs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose">
+      <h2>The problem</h2>
+      <p>
+        An evaluation task puts an agent in a container with a problem to solve from the terminal.
+        When the agent stops, a set of tests looks at what it left behind and gives a pass or a fail.
+      </p>
+      <p>
+        That verdict is easy to get wrong. Tests that are too loose pass a solution that only looks
+        finished. Tests that check something the instruction never asked for fail an agent that did
+        the job. In both cases the score says nothing about the model.
+      </p>
+
+      <h2>What I built</h2>
+      <p>
+        Each task ships with a reference solution and a folder of deliberately wrong solutions: a
+        partial one, a shortcut that writes the expected output without doing the work, and copies of
+        the reference with one realistic defect each. There are 52 so far.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Task</th><th>Area</th><th class="num">Wrong solutions</th></tr>
+          </thead>
+          <tbody>
+            {counts.map(([name, area, n]) => (
+              <tr>
+                <td><code>{name}</code></td>
+                <td>{area}</td>
+                <td class="num">{n}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>One script runs everything CI runs, cheapest step first:</p>
+      <ol>
+        <li><strong>Rules.</strong> A validator with 29 rules reads the task's files: pinned images, isolation, no test leakage, how the fixtures are stored.</li>
+        <li><strong>Lint.</strong> The format's own linter.</li>
+        <li><strong>Reference solution.</strong> Run three times in Docker. Every run has to pass.</li>
+        <li><strong>Empty run.</strong> An agent that does nothing has to fail.</li>
+        <li><strong>Wrong solutions.</strong> Each one runs in place of the reference and has to fail.</li>
+      </ol>
+      <p>If either of the first two steps finds a problem, no container starts.</p>
+      <p class="note">
+        A wrong solution counts as rejected only if its script ran to the end, the reward is 0, and
+        the tests named for it are among the failures. One that crashes halfway would also end with a
+        failing reward, and would prove nothing.
+      </p>
+      <p>
+        After the wrong solutions have run, the script lists every test that failed under none of
+        them. Such a test has not been shown to check anything, so it gets a wrong solution of its own.
+      </p>
+
+      <h2>What happened when models tried the tasks</h2>
+      <p>
+        Only after all of that did a model get a task: five attempts per task and model, each model
+        with the agent its vendor ships, and no network apart from the model endpoint. Two
+        requirements have separated models so far.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Task</th><th>Requirement that failed</th><th>Model</th><th class="num">Passed</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>relay-key-purge</code></td>
+              <td>Git notes must follow the rewritten commits</td>
+              <td>gpt-6-luna</td>
+              <td class="num fail">1 of 5</td>
+            </tr>
+            <tr>
+              <td><code>boxoffice-booking-race</code></td>
+              <td>A duplicate call made while the first is in flight returns the same booking</td>
+              <td>claude-haiku-5-5</td>
+              <td class="num fail">3 of 5</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        In the first case all four failures were the same single test, <code>test_notes</code>.
+        Files, commit messages, tags, the stash and the reflogs all passed. Notes are the part of a
+        repository that a history rewrite does not carry along by itself. The task already had a
+        wrong solution for exactly this case, and it is rejected by the same test.
+      </p>
+      <p>
+        The runs for the other tasks and models are not published yet. Their analysis is still in
+        progress, and five attempts per model is a small sample.
+      </p>
+
+      <h2>How to check it</h2>
+      <pre>uv tool install harbor --python 3.12
+python3 scripts/check_task.py tasks/relay-key-purge</pre>
+      <p>
+        The same script runs on every push in GitHub Actions, one job per task. The repository also
+        documents the method: how a task is written, checked, run and analysed.
+      </p>
+      <p class="muted">
+        Tasks use the open Harbor task format. The format is Harbor's. The tasks, the wrong solutions
+        and the review process are mine.
+      </p>
+    </div>
+  </section>
+
+  <Closing audience="hiring" />
+</Base>

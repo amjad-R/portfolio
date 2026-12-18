@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+---
+
+<Base
+  title="A workflow that fills a product catalogue with clean images"
+  description="Case study: an n8n workflow that finds an image for each product, removes the background, uploads it and marks the row, 50 products per run."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/work/">Projects</a></p>
+      <h1>A workflow that fills a product catalogue with clean images</h1>
+      <p class="lead">
+        An online store had a long list of products with no images. I built an n8n workflow that
+        does the search, the clean-up and the upload in batches of 50.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://github.com/amjad-R/n8n-product-image-pipeline">Open the repository</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap prose">
+      <h2>The problem</h2>
+      <p>
+        Each product had a manufacturer and a reference, and nothing else. Doing it by hand meant
+        searching each product, saving a photo, cleaning the background and uploading it, one by one.
+      </p>
+
+      <h2>How the workflow runs</h2>
+      <ol>
+        <li>A daily trigger reads the product list from a Google Sheet.</li>
+        <li>It picks the rows whose status is empty, up to 50 per run.</li>
+        <li>For each product it searches for an image by manufacturer and reference.</li>
+        <li>It takes the first result, and skips empty links and anything that is not JPG or PNG.</li>
+        <li>The image goes to a background removal service.</li>
+        <li>The clean image is uploaded to Cloudinary, then saved to a Google Drive folder named after the product.</li>
+        <li>The row in the sheet is marked Done.</li>
+      </ol>
+      <pre>Sheet -> pending rows -> image search -> filter -> remove background
+      -> Cloudinary -> Drive -> update status (Done / Failed)</pre>
+
+      <h2>What happens when a step fails</h2>
+      <p>
+        If the download or the background removal fails, the row is marked Failed, so it can be
+        checked by hand.
+      </p>
+      <p class="note">
+        The first image result is not always the right product. Rows marked Done still deserve a
+        quick look before they go live in the store. The README says so.
+      </p>
+
+      <h2>What the client gets</h2>
+      <ul>
+        <li>One file to import into n8n, with placeholders where the keys go.</li>
+        <li>A sheet where the status column shows what is done, what failed and what is waiting.</li>
+        <li>A setup guide, including a first manual run on two or three rows before the schedule is turned on.</li>
+        <li>No keys stored in the repository.</li>
+      </ul>
+    </div>
+  </section>
+
+  <Closing audience="client" />
+</Base>

@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+
+import home from '../../assets/sites/riad-kakao/home.jpg';
+import room from '../../assets/sites/riad-kakao/room.jpg';
+import booking from '../../assets/sites/riad-kakao/booking.jpg';
+import restaurant from '../../assets/sites/riad-kakao/restaurant.jpg';
+import productPage from '../../assets/sites/riad-kakao/plugin-product-page.jpg';
+import bookingFlow from '../../assets/sites/riad-kakao/booking.gif';
+---
+
+<Base
+  title="A riad booking site and the plugin its booking system lacked"
+  description="Case study: a WordPress and WooCommerce booking site for a riad in Marrakech, with a custom plugin that prices a room by the number of adults."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/work/">Projects</a></p>
+      <h1>A riad booking site and the plugin its booking system lacked</h1>
+      <p class="lead">
+        Riad Kakao is a riad in Marrakech. The site lets a guest book a room or the whole house
+        online, and it needed one pricing rule that no setting could express.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap stack-lg">
+      <div class="shot">
+        <Image src={home} alt="Home page of the Riad Kakao site with the availability form over a video header" widths={[640, 1200]} sizes="(min-width: 72rem) 70rem, 92vw" loading="eager" />
+      </div>
+
+      <div class="prose">
+        <h2>What the site does</h2>
+        <ul>
+          <li>Room booking with a calendar, a guests selector, extra services and a 30% deposit option, on WooCommerce and the Ova BRW booking plugin.</li>
+          <li>A home page with a video header and the availability form on top of it.</li>
+          <li>Whole-riad rental and a restaurant service, each with its own page.</li>
+          <li>A language switcher for French and English.</li>
+          <li>Images compressed and converted to WebP, page caching, deferred scripts, and on-page SEO.</li>
+        </ul>
+      </div>
+
+      <div class="shots">
+        <div class="shot">
+          <Image src={room} alt="A room page with price, calendar and guests selector" widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+        </div>
+        <div class="shot">
+          <Image src={booking} alt="The whole-riad booking form" widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+        </div>
+      </div>
+
+      <figure style="margin:0">
+        <div class="shot">
+          <img src={bookingFlow.src} width={bookingFlow.width} height={bookingFlow.height} alt="The booking form in use: picking dates and guests and seeing the price" loading="lazy" decoding="async" />
+        </div>
+        <figcaption class="muted small" style="margin-top:0.75rem">The booking form in use.</figcaption>
+      </figure>
+
+      <div class="shot">
+        <Image src={restaurant} alt="The restaurant service page" widths={[640, 1200]} sizes="(min-width: 72rem) 70rem, 92vw" />
+      </div>
+
+      <div class="prose">
+        <h2>The rule the booking plugin could not express</h2>
+        <p>
+          The owner needed two nightly rates for the same room: one for up to four adults, and a
+          higher one above that. The booking plugin has no setting for it.
+        </p>
+        <p>So I wrote a small plugin that adds it. It:</p>
+        <ul>
+          <li>adds two price fields to the room in the admin, one per rate;</li>
+          <li>applies the matching rate when a booking is in the cart, from the number of adults in the booking form;</li>
+          <li>shows the base rate on the room page, with a note under the price about the higher rate;</li>
+          <li>keeps a single booking of the same room in the cart;</li>
+          <li>leaves every product that is not a rental alone.</li>
+        </ul>
+
+        <div class="shot">
+          <Image src={productPage} alt="A room page showing the base rate with the note about the higher rate under the price" widths={[640, 1200]} sizes="(min-width: 72rem) 70rem, 92vw" />
+        </div>
+
+        <h2>Where it stops</h2>
+        <p>
+          The plugin writes the matching rate to the product just before the cart totals are
+          calculated, and restores it afterwards. That works for a site with few simultaneous
+          bookings, which was the case here.
+        </p>
+        <p class="note">
+          If two visitors book the same room at the same moment with different numbers of adults, one
+          can see the other's rate until the next recalculation. The better design sets the rate on
+          the cart line only. The plugin's README says so, and says why that change has to be tested
+          on a staging copy first.
+        </p>
+        <p>
+          I would rather hand a client a plugin with its limit written down than one that claims to
+          have none.
+        </p>
+        <p>
+          <a href="https://github.com/amjad-R/woo-rental-adult-pricing">The plugin's code and README are on GitHub.</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Closing audience="client" />
+</Base>

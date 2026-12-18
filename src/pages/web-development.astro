@@ -1,0 +1,222 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Closing from '../components/Closing.astro';
+import { site, mailto } from '../site';
+
+import lilia from '../assets/sites/riad-lilia/home.jpg';
+import liliaBooking from '../assets/sites/riad-lilia/booking.jpg';
+import zenith from '../assets/sites/zenith-jets/home.jpg';
+import printify from '../assets/sites/printifyhub/home.jpg';
+import glow from '../assets/sites/glow-argan/home.jpg';
+import marque from '../assets/sites/marque-online/home.jpg';
+import tawa from '../assets/sites/moul-tawa/home.jpg';
+import kakao from '../assets/sites/riad-kakao/home.jpg';
+import agadir from '../assets/sites/agadir-visite/home.jpg';
+import espace from '../assets/sites/espace-tourisme/home.jpg';
+import south from '../assets/sites/south-morocco-travel/home.jpg';
+import rankup from '../assets/sites/rankup/home.jpg';
+
+import dirlbuzz from '../assets/apps/dirlbuzz.jpg';
+import ntlaqaw from '../assets/apps/ntlaqaw.jpg';
+import wareli from '../assets/apps/wareli.jpg';
+import classora from '../assets/apps/classora.jpg';
+import staywise from '../assets/apps/staywise.jpg';
+
+const services = [
+  ['WordPress and WooCommerce sites', 'Built end to end: theme setup and customisation, page layouts, shop or booking configuration, responsive layout.'],
+  ['Booking systems', 'Rooms, excursions and transfers that visitors can price and book online, with calendars, extras and deposits.'],
+  ['Custom plugins', 'When a plugin has no setting for what the business needs, I write the missing piece in PHP.'],
+  ['Performance and SEO', 'Image compression and WebP, page caching, deferred scripts, and on-page SEO with Yoast or Rank Math.'],
+  ['Laravel and Next.js applications', 'REST APIs, token authentication, roles, dashboards, and React front ends in TypeScript.'],
+  ['Automation', 'n8n workflows that take repetitive work off your hands, such as finding and cleaning product images in batches.'],
+];
+
+const live = [
+  { img: kakao, alt: 'Home page of the Riad Kakao booking site', name: 'Riad Kakao', href: '/work/riad-kakao-booking/',
+    text: 'Booking site for a riad in Marrakech. Room booking with a calendar, guests selector, extra services and a 30% deposit option, in French and English.' },
+  { img: agadir, alt: 'Home page of Agadir Visite', name: 'Agadir Visite',
+    text: 'Excursions, circuits and airport transfers. On the transfers page the visitor picks a route and a vehicle, sees the price and books.' },
+  { img: rankup, alt: 'Home page of the RankUp agency site', name: 'RankUp', href: '/work/rankup-site-performance/',
+    text: 'Site of a digital marketing agency, with a page per service, blog and portfolio. PageSpeed Insights: 97 on desktop and 83 on mobile for performance, 100 for SEO.' },
+  { img: espace, alt: 'Home page of Espace Tourisme', name: 'Espace Tourisme',
+    text: 'Travel agency in Agadir: excursions, multi-day circuits and transfers, each with its own booking form.' },
+  { img: south, alt: 'Home page of South Morocco Travel', name: 'South Morocco Travel',
+    text: 'Made-to-measure tours of southern Morocco, grouped by departure city and booked online.' },
+];
+
+const themed = [
+  { img: liliaBooking, alt: 'Booking page built for Riad Lilia', name: 'Riad Lilia, booking page', text: 'Dates, guests and the availability check for a room.' },
+  { img: zenith, alt: 'Home page built for Zenith Jets', name: 'Zenith Jets', text: 'Private jet charter: fleet pages, charter services and a quote request.' },
+  { img: printify, alt: 'Home page built for PrintifyHub', name: 'PrintifyHub', text: 'Print on demand shop.' },
+  { img: glow, alt: 'Home page built for Glow Argan', name: 'Glow Argan', text: 'Cosmetics shop.' },
+  { img: marque, alt: 'Home page built for Marque Online', name: 'Marque Online', text: 'Supplements shop.' },
+  { img: tawa, alt: 'Home page built for Moul Tawa', name: 'Moul Tawa', text: 'Restaurant site.' },
+];
+
+const apps = [
+  { img: dirlbuzz, alt: 'Home page of Dirlbuzz', name: 'Dirlbuzz', stack: 'Laravel 10, Sanctum, Socialite, MySQL', href: '/work/dirlbuzz/', link: 'Read the case study',
+    text: 'A marketplace where Moroccan businesses order short promotional videos from content creators. Still in development.' },
+  { img: ntlaqaw, alt: 'Home page of Ntlaqaw', name: 'Ntlaqaw', stack: 'Next.js 15, React 19, TypeScript, Tailwind CSS, Laravel 12', href: 'https://github.com/amjad-R/ntlaqaw', link: 'Code on GitHub',
+    text: 'A marketplace that connects event organisers with service providers. REST API with token authentication, three roles and feature tests.' },
+  { img: wareli, alt: 'Dashboard of Wareli', name: 'Wareli', stack: 'Laravel 12, Blade, Bootstrap, Chart.js', href: 'https://github.com/amjad-R/wareli', link: 'Code on GitHub',
+    text: 'Stock management for a small warehouse. Employees take products out of stock by creating orders, and an order larger than what is in stock is refused.' },
+  { img: classora, alt: 'Landing page of Classora', name: 'Classora', stack: 'Next.js, React, TypeScript, Tailwind CSS', href: 'https://github.com/amjad-R/classora', link: 'Code on GitHub',
+    text: 'Front-end prototype of a school management platform with four spaces: students, parents, teachers and administration. Interface only, with mock data.' },
+  { img: staywise, alt: 'Dashboard of StayWise', name: 'StayWise', stack: 'Next.js, React, TypeScript, Tailwind CSS', href: 'https://github.com/amjad-R/staywise', link: 'Code on GitHub',
+    text: 'Dashboard prototype for a vacation rental channel manager: every reservation from every platform in one place. Interface only, with mock data.' },
+];
+---
+
+<Base
+  title="WordPress, Laravel and Next.js developer in Agadir"
+  description="Full-stack web developer in Agadir, Morocco. WordPress and WooCommerce sites with booking, custom plugins, performance and SEO, and web applications in Laravel and Next.js."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1>Websites built to take bookings and orders</h1>
+      <p class="lead">
+        I build WordPress and WooCommerce sites for riads, travel agencies and shops, and web
+        applications in Laravel and Next.js.
+        {' '}<strong>Top Rated on Upwork with a 100% Job Success score.</strong>
+      </p>
+      <div class="actions">
+        <a class="button" href={mailto('Website project')}>Email me about your site</a>
+        <a class="button quiet" href={site.upwork}>Hire on Upwork</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>What I can build for you</h2>
+      <div class="services">
+        {services.map(([name, text]) => (
+          <div>
+            <h3>{name}</h3>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stack" style="margin-bottom:2rem">
+        <h2>WordPress sites</h2>
+        <p class="muted">Built on premium themes, each to its client's brief.</p>
+      </div>
+      <div class="sites">
+        <figure class="wide">
+          <div class="shot">
+            <Image src={lilia} alt="Home page built for Riad Lilia, with the availability search over a photo of the courtyard" widths={[640, 1200]} sizes="(min-width: 72rem) 70rem, 92vw" loading="eager" />
+          </div>
+          <figcaption>
+            <h3>Riad Lilia</h3>
+            <p>Riad in Marrakech with room pages and an availability search, built to the owner's brief.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="sites three" style="margin-top:clamp(2rem, 5vw, 3.5rem)">
+        {themed.map((item) => (
+          <figure>
+            <div class="shot">
+              <Image src={item.img} alt={item.alt} widths={[480, 800]} sizes="(min-width: 64rem) 23rem, (min-width: 48rem) 34rem, 92vw" />
+            </div>
+            <figcaption>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Client sites that went live</h2>
+      <div class="sites three">
+        {live.map((item) => (
+          <figure>
+            <div class="shot">
+              <Image src={item.img} alt={item.alt} widths={[480, 800]} sizes="(min-width: 64rem) 23rem, (min-width: 48rem) 34rem, 92vw" />
+            </div>
+            <figcaption>
+              <h3>{item.name}</h3>
+              <p>
+                {item.text}
+                {item.href && <>{' '}<a href={item.href}>Read the case study</a></>}
+              </p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p style="margin-top:2rem">
+        More screenshots, including mobile views, are in the
+        {' '}<a href="https://github.com/amjad-R/web-portfolio">web-portfolio repository</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="stack" style="margin-bottom:2rem">
+        <h2>Web applications</h2>
+        <p class="muted">My own projects in Laravel and Next.js. The code of each one is public.</p>
+      </div>
+      <div class="sites three">
+        {apps.map((item) => (
+          <figure>
+            <div class="shot">
+              <Image src={item.img} alt={item.alt} widths={[480, 800]} sizes="(min-width: 64rem) 23rem, (min-width: 48rem) 34rem, 92vw" />
+            </div>
+            <figcaption>
+              <h3>{item.name}</h3>
+              <p class="small">{item.stack}</p>
+              <p>
+                {item.text}
+                {' '}<a href={item.href}>{item.link}</a>
+              </p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Also</h2>
+      <div class="roles">
+        <div>
+          <h3><a href="/work/product-image-pipeline/">n8n product image pipeline</a></h3>
+          <p>n8n, Google Sheets, Cloudinary</p>
+          <p style="margin-top:0.5rem">
+            A daily workflow for an e-commerce catalogue: it finds an image for each product, removes
+            the background, uploads it and marks the row done. 50 products per run.
+          </p>
+        </div>
+        <div>
+          <h3><a href="https://github.com/amjad-R/tryon-lab">tryon-lab</a></h3>
+          <p>HTML, CSS, JavaScript, MediaPipe Pose</p>
+          <p style="margin-top:0.5rem">
+            A virtual try-on experiment in the browser. The page finds the shoulders in the webcam
+            video and draws a T-shirt that moves, scales and tilts with the body.
+          </p>
+        </div>
+        <div>
+          <h3>Full-Stack Developer and Team Lead, RankUp Marketing</h3>
+          <p>Agadir, September 2024 to April 2025</p>
+          <p style="margin-top:0.5rem">
+            Led teams of developers, trained interns, and built client projects in Laravel, Next.js
+            and WordPress.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Closing audience="client" />
+</Base>

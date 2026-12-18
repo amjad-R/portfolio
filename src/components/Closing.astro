@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/amjad.jpg';
+import { site, mailto } from '../site';
+
+interface Props {
+  audience: 'hiring' | 'client' | 'both';
+}
+
+const { audience } = Astro.props;
+---
+
+<section class="closing">
+  <div class="wrap closing-grid">
+    <div>
+    {
+      audience === 'hiring' && (
+        <>
+          <h2>Hiring for evaluation work?</h2>
+          <p>The CV has the dates and details. Email reaches me directly.</p>
+          <div class="actions">
+            <a class="button on-dark" href={mailto('AI evaluation role')}>Email me</a>
+            <a class="button on-dark quiet" href={site.cv.ai}>Download CV (PDF)</a>
+          </div>
+        </>
+      )
+    }
+    {
+      audience === 'client' && (
+        <>
+          <h2>Have a site in mind?</h2>
+          <p>Tell me what the site has to do and I will come back with questions, a scope and a price.</p>
+          <div class="actions">
+            <a class="button on-dark" href={mailto('Website project')}>Email me about your site</a>
+            <a class="button on-dark quiet" href={site.upwork}>Hire on Upwork</a>
+          </div>
+        </>
+      )
+    }
+    {
+      audience === 'both' && (
+        <>
+          <h2>A role to fill or a site to build?</h2>
+          <p>Either way, one message is enough to start.</p>
+          <div class="actions">
+            <a class="button on-dark" href="/contact/">Contact me</a>
+          </div>
+        </>
+      )
+    }
+    </div>
+    <div class="who">
+      <Image src={photo} alt={`Portrait of ${site.name}`} width={192} height={192} />
+      <p>
+        <strong>{site.name}</strong>
+        <span>{site.city}</span>
+        <span>English, French, Arabic, Russian</span>
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+// The five steps check_task.py runs on a task, with the real numbers
+// for relay-key-purge, and what happened when a model then tried it.
+const steps = [
+  { name: 'rules', detail: '29 static rules', result: 'pass', ok: true },
+  { name: 'lint', detail: 'harbor lint', result: 'pass', ok: true },
+  { name: 'oracle', detail: 'reference solution, 3 runs', result: '3 passed', ok: true },
+  { name: 'nop', detail: 'agent that does nothing', result: 'rejected', ok: true },
+  { name: 'controls', detail: '12 wrong solutions', result: '12 rejected', ok: true },
+];
+---
+
+<div class="verdict">
+  <p class="verdict-cmd">$ <b>check_task.py</b> tasks/relay-key-purge</p>
+  <ol>
+    {
+      steps.map((step, i) => (
+        <li style={`--i:${i}`}>
+          <span>{step.name}</span>
+          <span>{step.detail}</span>
+          <span class="ok">{step.result}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="verdict-model">
+    <p>
+      Only then did a model get the task. <strong>gpt-6-luna passed 1 of 5 attempts.</strong>{' '}
+      The four failures were one test, <code>test_notes</code>, the same test that rejects
+      the wrong solution written for that case.{' '}
+      <a href="/work/agent-eval-tasks/">Read how the task was built</a>
+    </p>
+  </div>
+</div>

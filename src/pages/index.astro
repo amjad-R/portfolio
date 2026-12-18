@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Verdict from '../components/Verdict.astro';
+import Closing from '../components/Closing.astro';
+import { site, caseStudies, mailto } from '../site';
+---
+
+<Base
+  title="Amjad Ben Essafi | AI evaluation engineer and full-stack developer"
+  description="I write and review the tasks used to test AI coding agents, and I build WordPress, Laravel and Next.js websites. Based in Agadir, Morocco."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>
+          <span>Tests that hold AI coding agents to the job.</span>
+          <span>Websites that take the booking.</span>
+        </h1>
+        <p class="lead">
+          I am {site.name}, an AI evaluation engineer and full-stack developer in {site.city}.
+          Five years of programming, on both sides of the test.
+        </p>
+        <div class="actions">
+          <a class="button" href="/ai-evaluation/">See evaluation work</a>
+          <a class="button quiet" href="/web-development/">See client websites</a>
+        </div>
+      </div>
+      <Verdict />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap paths">
+      <article class="path dark">
+        <h2>If you are hiring for AI evaluation</h2>
+        <ul>
+          <li>170+ benchmark tasks authored for AI agents, 110+ corrected</li>
+          <li>320+ code reviews of AI-written changes on real open-source repositories</li>
+          <li>Promoted from contributor to reviewer and adjudicator</li>
+          <li>Public tasks on GitHub, with CI that proves the tests reject wrong solutions</li>
+        </ul>
+        <div class="actions">
+          <a class="button on-dark" href="/ai-evaluation/">Evaluation experience</a>
+          <a class="button on-dark quiet" href={site.cv.ai}>Download CV (PDF)</a>
+        </div>
+      </article>
+
+      <article class="path">
+        <h2>If you need a website</h2>
+        <ul>
+          <li>WordPress and WooCommerce sites for riads, travel agencies and shops</li>
+          <li>Booking systems, custom plugins, performance and SEO</li>
+          <li>Web applications in Laravel and Next.js</li>
+          <li><strong>Top Rated on Upwork with a 100% Job Success score</strong></li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="/web-development/">Services and sites</a>
+          <a class="button quiet" href={mailto('Website project')}>Email me about your site</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Selected projects</h2>
+      <ul class="work-list">
+        {
+          caseStudies.slice(0, 3).map((item) => (
+            <li>
+              <a href={item.href}>
+                <span class="kind">{item.kind}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p style="margin-top:1.5rem"><a href="/work/">All projects</a></p>
+    </div>
+  </section>
+
+  <Closing audience="both" />
+</Base>

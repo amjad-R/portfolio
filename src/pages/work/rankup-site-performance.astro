@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+
+import home from '../../assets/sites/rankup/home.jpg';
+import service from '../../assets/sites/rankup/service.jpg';
+import mobile from '../../assets/sites/rankup/mobile.jpg';
+import blog from '../../assets/sites/rankup/blog.jpg';
+import contact from '../../assets/sites/rankup/contact.jpg';
+---
+
+<Base
+  title="An agency site that scores 97 on desktop and 100 for SEO"
+  description="Case study: the WordPress site of a digital marketing agency, with a page per service, and the performance work behind its PageSpeed Insights scores."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/work/">Projects</a></p>
+      <h1>An agency site that scores 97 on desktop and 100 for SEO</h1>
+      <p class="lead">
+        RankUp is a digital marketing agency in Agadir. I built its site while working there as
+        full-stack developer and team lead.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap stack-lg">
+      <div class="shot">
+        <Image src={home} alt="Home page of the RankUp agency site" widths={[640, 1200]} sizes="(min-width: 72rem) 70rem, 92vw" loading="eager" />
+      </div>
+
+      <div class="prose">
+        <h2>What the site had to do</h2>
+        <p>
+          An agency that sells SEO and web performance is judged by its own site first. A slow page
+          or a weak score would undercut every service on it.
+        </p>
+        <ul>
+          <li>A page per service: SEO, ads, social media, design, web, events and photography.</li>
+          <li>A blog, a portfolio and a contact form.</li>
+          <li>A dark theme with the brand gradient across all pages.</li>
+          <li>Yoast SEO and analytics.</li>
+        </ul>
+
+        <h2>The scores</h2>
+        <p>PageSpeed Insights scores:</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th></th><th class="num">Performance</th><th class="num">Accessibility</th><th class="num">Best practices</th><th class="num">SEO</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Desktop</td><td class="num pass">97</td><td class="num">93</td><td class="num">96</td><td class="num pass">100</td></tr>
+              <tr><td>Mobile</td><td class="num">83</td><td class="num">93</td><td class="num">96</td><td class="num pass">100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">
+          Lab scores vary a little from run to run. The agency has changed the site's design since.
+          The screenshots here show the version I built, taken in April 2025.
+        </p>
+
+        <h2>What the performance work was</h2>
+        <ul>
+          <li>Images compressed and converted to WebP.</li>
+          <li>Page caching.</li>
+          <li>Scripts deferred so they do not block the first render.</li>
+          <li>On-page SEO on every page.</li>
+        </ul>
+        <p>
+          The mobile score is lower than the desktop one, and I would rather show both than only the
+          better number.
+        </p>
+      </div>
+
+      <div class="shots">
+        <div class="shot">
+          <Image src={service} alt="A service page of the RankUp site" widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+        </div>
+        <div class="shot">
+          <Image src={blog} alt="The blog of the RankUp site" widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+        </div>
+        <div class="shot">
+          <Image src={contact} alt="The contact page of the RankUp site" widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+        </div>
+        <div class="shot" style="max-width:20rem">
+          <Image src={mobile} alt="The RankUp site on a phone" widths={[400]} sizes="20rem" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Closing audience="client" />
+</Base>

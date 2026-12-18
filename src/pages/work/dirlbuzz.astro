@@ -1,0 +1,117 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Closing from '../../components/Closing.astro';
+
+import home from '../../assets/dirlbuzz/home.jpg';
+import dashboard from '../../assets/dirlbuzz/creator-dashboard.jpg';
+import service from '../../assets/dirlbuzz/service.jpg';
+import byPlatform from '../../assets/dirlbuzz/by-platform.jpg';
+import creators from '../../assets/dirlbuzz/creators.jpg';
+import orders from '../../assets/dirlbuzz/business-orders.jpg';
+import admin from '../../assets/dirlbuzz/admin.jpg';
+
+const more = [
+  { img: byPlatform, alt: 'Services browsed by platform' },
+  { img: creators, alt: 'The list of creators' },
+  { img: orders, alt: "A business's orders" },
+  { img: admin, alt: 'The support team panel' },
+];
+---
+
+<Base
+  title="Dirlbuzz, a marketplace for short promotional videos"
+  description="Case study: a Laravel marketplace where Moroccan businesses order short promotional videos from content creators, with roles, orders, messaging and dashboards."
+  type="article"
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="crumb"><a href="/work/">Projects</a></p>
+      <h1>Dirlbuzz, a marketplace for short promotional videos</h1>
+      <p class="lead">
+        A place where Moroccan businesses order short promotional videos from content creators.
+        The name is Moroccan Arabic for "make the buzz". It is my own project, and I am still
+        building it.
+      </p>
+      <div class="actions">
+        <a class="button" href="https://github.com/amjad-R/dirlbuzz">Open the repository</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap stack-lg">
+      <div class="shot">
+        <Image src={home} alt="Home page of Dirlbuzz" widths={[640, 1200]} sizes="(min-width: 72rem) 70rem, 92vw" loading="eager" />
+      </div>
+
+      <div class="prose">
+        <h2>Three kinds of user</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Who</th><th>What they can do</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">Creator</td>
+                <td>Publish a video service with a price per platform (Facebook, Instagram, TikTok, YouTube), accept or cancel orders, and follow order counts and earnings on a dashboard with charts</td>
+              </tr>
+              <tr>
+                <td class="num">Business</td>
+                <td>Browse services by platform, business type or creator, save videos to a wishlist, order a service, follow the order and message the creator</td>
+              </tr>
+              <tr>
+                <td class="num">Support team</td>
+                <td>Review each new service and publish or reject it, see the lists of users, and chat with any of them</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="shots">
+        <div class="shot">
+          <Image src={service} alt="A service page on Dirlbuzz" widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+        </div>
+        <div class="shot">
+          <Image src={dashboard} alt="The creator dashboard with orders and earnings" widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+        </div>
+      </div>
+
+      <div class="shots">
+        {more.map((item) => (
+          <figure style="margin:0">
+            <div class="shot">
+              <Image src={item.img} alt={item.alt} widths={[480, 800]} sizes="(min-width: 44rem) 34rem, 92vw" />
+            </div>
+            <figcaption class="muted small" style="margin-top:0.5rem">{item.alt}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="prose">
+        <h2>How it is built</h2>
+        <ul>
+          <li>A REST API in Laravel 10 with Sanctum token authentication and Eloquent, on MySQL.</li>
+          <li>Password reset by email, and Google, Facebook and Instagram login through Socialite.</li>
+          <li>A front end written from scratch in HTML, CSS and JavaScript, with no framework, and Chart.js for the dashboards. Dark mode and responsive pages.</li>
+          <li>A seeder that creates one demo account per role, so the project can be tried in a few minutes.</li>
+        </ul>
+
+        <h2>What is not finished</h2>
+        <ul>
+          <li>There is no online payment yet.</li>
+          <li>Chat is not real time. The pages ask the API for new messages on a timer.</li>
+          <li>The API routes file grew over time and needs a cleanup.</li>
+        </ul>
+        <p class="note">
+          The repository's README lists these under their own heading. The code is public for review,
+          and it is not open source.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Closing audience="both" />
+</Base>
